@@ -128,7 +128,7 @@
 .site-header-mobile {
   position: absolute;
   top: calc(100% + 8px);
-  right: clamp(1.25rem, 5vw, 2.5rem);
+  right: calc(max(0px, (100% - 1280px) / 2) + clamp(1.25rem, 5vw, 2.5rem));
   min-width: 200px;
   background: #2a2a2a;
   border-radius: 20px;

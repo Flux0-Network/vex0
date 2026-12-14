@@ -1,11 +1,14 @@
 'use client';
 
-import { useState, use, useEffect, useRef } from 'react';
+import { useState, use, useMemo } from 'react';
 import Link from 'next/link';
+import Prism from 'prismjs';
+import 'prismjs/components/prism-css';
+import 'prismjs/components/prism-jsx';
+import 'prismjs/components/prism-typescript';
+import 'prismjs/components/prism-tsx';
 import SiteNavbar from '../../../components/SiteNavbar';
 import styles from './page.module.css';
-
-declare global { interface Window { Prism?: { highlightElement: (el: Element) => void } } }
 
 const COMPONENTS: Record<string, {
   name: string;
@@ -249,7 +252,7 @@ export function Navbar({ logo, links = NAV_LINKS, cta }: NavbarProps) {
 .vex0-navbar-burger:hover { background: #e8e8e8; border-color: #aaa; }
 .vex0-navbar-mobile {
   position: absolute; top: calc(100% + 8px);
-  right: clamp(1.25rem, 5vw, 2.5rem); min-width: 200px;
+  right: calc(max(0px, (100% - 1280px) / 2) + clamp(1.25rem, 5vw, 2.5rem)); min-width: 200px;
   background: #2a2a2a; border-radius: 20px; padding: 6px 0;
   display: none; flex-direction: column;
   box-shadow: 0 8px 40px rgba(0,0,0,0.18);
@@ -598,18 +601,12 @@ function CopyBtn({ text, inline }: { text: string; inline?: boolean }) {
   );
 }
 
-function CodeBlock({ code, lang }: { code: string; lang: 'typescript' | 'css' }) {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (ref.current && window.Prism) {
-      try { window.Prism.highlightElement(ref.current); } catch {}
-    }
-  }, [code]);
+function CodeBlock({ code, lang }: { code: string; lang: 'tsx' | 'css' }) {
+  const html = useMemo(() => Prism.highlight(code, Prism.languages[lang], lang), [code, lang]);
 
   return (
     <pre className={styles.pre}>
-      <code ref={ref} className={`language-${lang}`}>{code}</code>
+      <code className={`language-${lang}`} dangerouslySetInnerHTML={{ __html: html }} />
     </pre>
   );
 }
@@ -633,7 +630,7 @@ export default function ComponentPage({ params }: { params: Promise<{ slug: stri
   }
 
   const currentCode = file === 'tsx' ? comp.tsxCode : comp.cssCode;
-  const currentLang = file === 'tsx' ? 'typescript' as const : 'css' as const;
+  const currentLang = file;
   const preview = slug === 'navbar' ? <NavbarPreview /> : <TogglePreview />;
 
   return (
