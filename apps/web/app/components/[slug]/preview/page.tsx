@@ -1,0 +1,77 @@
+'use client';
+
+import { use, useState } from 'react';
+import SiteNavbar from '../../../../components/SiteNavbar';
+
+function Sun() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+  );
+}
+function Moon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  );
+}
+function Sys() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 2a10 10 0 0 1 0 20V2z" fill="currentColor" stroke="none"/>
+    </svg>
+  );
+}
+
+function TogglePreview() {
+  const [active, setActive] = useState(0);
+  const icons = [<Sun key="s"/>, <Moon key="m"/>, <Sys key="sy"/>];
+  return (
+    <div style={{ display: 'flex', height: '100vh', alignItems: 'center', justifyContent: 'center', background: '#fff' }}>
+      <div style={{ display: 'flex', gap: 2, background: '#fff', border: '1px solid #d4d4d4', borderRadius: 999, padding: 3 }}>
+        {icons.map((icon, i) => (
+          <button
+            key={i}
+            onClick={() => setActive(i)}
+            style={{
+              width: 28, height: 28, border: 'none', borderRadius: 999, cursor: 'pointer',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              background: active === i ? '#ebebeb' : 'transparent',
+              color: active === i ? '#000' : 'rgba(0,0,0,0.38)',
+              transition: 'background 0.15s, color 0.15s',
+            }}
+          >{icon}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function PreviewPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = use(params);
+
+  if (slug === 'theme-toggle') {
+    return <TogglePreview />;
+  }
+
+  return (
+    <div style={{ background: '#fff', minHeight: '100%' }}>
+      <SiteNavbar />
+      <div style={{ padding: '24px 32px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {[75, 55, 68, 42, 60, 50].map((w, i) => (
+          <div key={i} style={{ height: 8, width: `${w}%`, background: '#e4e4e7', borderRadius: 4 }} />
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -561,10 +561,12 @@ export default function ComponentPage({ params }: { params: Promise<{ slug: stri
 
         {tab === 'preview' && (
           <div className={styles.previewBox}>
-            <div className={styles.previewInner}>{preview}</div>
-            <div className={styles.pvLines}>
-              {[58,82,46,70,55,66].map((w,i) => <div key={i} className={styles.pvLine} style={{ width: `${w}%` }} />)}
-            </div>
+            <iframe
+              src={`/components/${slug}/preview`}
+              title={`${comp.name} preview`}
+              className={styles.previewFrame}
+              scrolling="no"
+            />
           </div>
         )}
 

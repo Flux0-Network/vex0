@@ -91,27 +91,15 @@
   border: 1px solid var(--border);
   border-top: none;
   border-radius: 0 0 var(--r) var(--r);
-  min-height: 200px;
-  background: var(--bg-s);
   overflow: hidden;
   margin-bottom: 36px;
 }
-.previewInner {
-  padding: 40px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.pvLines {
-  padding: 20px 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.pvLine {
-  height: 8px;
-  background: var(--border);
-  border-radius: 999px;
+.previewFrame {
+  width: 100%;
+  height: 220px;
+  border: none;
+  display: block;
+  background: #fff;
 }
 
 /* code box */
