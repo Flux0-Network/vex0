@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import SiteNavbar from '../components/SiteNavbar';
 import styles from './page.module.css';
 
 const COMPONENTS = [
@@ -64,17 +65,7 @@ function CopyButton({ text }: { text: string }) {
 export default function Home() {
   return (
     <>
-      {/* ── Navbar ── */}
-      <header className={styles.nav}>
-        <div className={styles.navInner}>
-          <span className={styles.logo}>vex0</span>
-          <nav className={styles.navLinks}>
-            <a href="#components" className={styles.navLink}>Components</a>
-            <a href="https://github.com/Flux0-Network/vex0" target="_blank" rel="noopener" className={styles.navLink}>GitHub</a>
-          </nav>
-          <a href="#components" className={styles.cta}>Get started</a>
-        </div>
-      </header>
+      <SiteNavbar />
 
       {/* ── Hero ── */}
       <section className={styles.hero}>
