@@ -189,7 +189,7 @@ export default function Home() {
       <footer className={styles.footer}>
         <div className={styles.sectionInner}>
           <span className={styles.footerLogo}>vex0</span>
-          <span className={styles.footerText}>MIT License · Built by <a href="https://github.com/Prodbybezo" target="_blank" rel="noopener" className={styles.footerLink}>Prodbybezo</a></span>
+          <span className={styles.footerText}>MIT License · Built by <a href="https://flux0.dev" target="_blank" rel="noopener" className={styles.footerLink}>Flux0 Network</a></span>
         </div>
       </footer>
     </>
