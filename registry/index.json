@@ -7,6 +7,10 @@
     {
       "name": "theme-toggle",
       "description": "Light / Dark / System theme switcher pill"
+    },
+    {
+      "name": "button",
+      "description": "Flexible button with 5 variants, 3 sizes, loading state, and dark mode support"
     }
   ]
 }

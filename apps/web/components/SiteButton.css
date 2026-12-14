@@ -1,0 +1,67 @@
+/* vex0 · site-btn */
+.site-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+  white-space: nowrap;
+  user-select: none;
+  box-sizing: border-box;
+}
+.site-btn--full { width: 100%; }
+.site-btn:active:not(:disabled) { transform: scale(0.97); }
+.site-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Sizes */
+.site-btn--sm { font-size: 11px; height: 28px; padding: 0 12px; }
+.site-btn--md { font-size: 13px; height: 36px; padding: 0 18px; }
+.site-btn--lg { font-size: 15px; height: 44px; padding: 0 24px; }
+
+/* Primary */
+.site-btn--primary { background: #000; color: #fff; }
+.site-btn--primary:hover:not(:disabled) { background: #222; }
+[data-theme="dark"] .site-btn--primary { background: #fff; color: #000; }
+[data-theme="dark"] .site-btn--primary:hover:not(:disabled) { background: #e4e4e7; }
+
+/* Secondary */
+.site-btn--secondary { background: #f4f4f5; color: #000; }
+.site-btn--secondary:hover:not(:disabled) { background: #e4e4e7; }
+[data-theme="dark"] .site-btn--secondary { background: rgba(255,255,255,0.08); color: #fff; }
+[data-theme="dark"] .site-btn--secondary:hover:not(:disabled) { background: rgba(255,255,255,0.12); }
+
+/* Ghost */
+.site-btn--ghost { background: transparent; color: #000; }
+.site-btn--ghost:hover:not(:disabled) { background: #f4f4f5; }
+[data-theme="dark"] .site-btn--ghost { color: #fff; }
+[data-theme="dark"] .site-btn--ghost:hover:not(:disabled) { background: rgba(255,255,255,0.08); }
+
+/* Outline */
+.site-btn--outline { background: transparent; color: #000; border: 1.5px solid #d4d4d4; }
+.site-btn--outline:hover:not(:disabled) { border-color: #a1a1aa; }
+[data-theme="dark"] .site-btn--outline { color: #fff; border-color: rgba(255,255,255,0.18); }
+[data-theme="dark"] .site-btn--outline:hover:not(:disabled) { border-color: rgba(255,255,255,0.4); }
+
+/* Destructive */
+.site-btn--destructive { background: #ef4444; color: #fff; }
+.site-btn--destructive:hover:not(:disabled) { background: #dc2626; }
+
+/* Loading spinner */
+.site-btn-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: site-btn-spin 0.65s linear infinite;
+  flex-shrink: 0;
+}
+.site-btn-label--loading { opacity: 0.65; }
+@keyframes site-btn-spin { to { transform: rotate(360deg); } }

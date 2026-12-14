@@ -1,0 +1,19 @@
+{
+  "name": "button",
+  "type": "registry:component",
+  "description": "Flexible button with 5 variants, 3 sizes, loading state, and dark mode support",
+  "dependencies": ["react"],
+  "devDependencies": [],
+  "files": [
+    {
+      "path": "components/vex0/button.tsx",
+      "content": "'use client';\n\nimport React from 'react';\nimport './button.css';\n\ntype Variant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'destructive';\ntype Size = 'sm' | 'md' | 'lg';\n\ninterface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: Variant;\n  size?: Size;\n  loading?: boolean;\n  fullWidth?: boolean;\n}\n\nexport function Button({\n  variant = 'primary',\n  size = 'md',\n  loading = false,\n  fullWidth = false,\n  disabled,\n  className = '',\n  children,\n  ...props\n}: ButtonProps) {\n  return (\n    <button\n      className={[\n        'vex0-btn',\n        `vex0-btn--${variant}`,\n        `vex0-btn--${size}`,\n        fullWidth ? 'vex0-btn--full' : '',\n        className,\n      ].filter(Boolean).join(' ')}\n      disabled={disabled || loading}\n      aria-busy={loading}\n      {...props}\n    >\n      {loading && <span className=\"vex0-btn-spinner\" aria-hidden=\"true\" />}\n      <span className={loading ? 'vex0-btn-label--loading' : ''}>{children}</span>\n    </button>\n  );\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/vex0/button.css",
+      "content": "/* vex0 · button */\n.vex0-btn {\n  display: inline-flex; align-items: center; justify-content: center;\n  gap: 6px; font-family: inherit; font-weight: 600;\n  border-radius: 9999px; border: none; cursor: pointer;\n  outline: none; white-space: nowrap; user-select: none; box-sizing: border-box;\n  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;\n}\n.vex0-btn--full { width: 100%; }\n.vex0-btn:active:not(:disabled) { transform: scale(0.97); }\n.vex0-btn:disabled { opacity: 0.5; cursor: not-allowed; }\n\n.vex0-btn--sm { font-size: 11px; height: 28px; padding: 0 12px; }\n.vex0-btn--md { font-size: 13px; height: 36px; padding: 0 18px; }\n.vex0-btn--lg { font-size: 15px; height: 44px; padding: 0 24px; }\n\n.vex0-btn--primary { background: #000; color: #fff; }\n.vex0-btn--primary:hover:not(:disabled) { background: #222; }\n[data-theme=\"dark\"] .vex0-btn--primary { background: #fff; color: #000; }\n[data-theme=\"dark\"] .vex0-btn--primary:hover:not(:disabled) { background: #e4e4e7; }\n\n.vex0-btn--secondary { background: #f4f4f5; color: #000; }\n.vex0-btn--secondary:hover:not(:disabled) { background: #e4e4e7; }\n[data-theme=\"dark\"] .vex0-btn--secondary { background: rgba(255,255,255,0.08); color: #fff; }\n[data-theme=\"dark\"] .vex0-btn--secondary:hover:not(:disabled) { background: rgba(255,255,255,0.12); }\n\n.vex0-btn--ghost { background: transparent; color: #000; }\n.vex0-btn--ghost:hover:not(:disabled) { background: #f4f4f5; }\n[data-theme=\"dark\"] .vex0-btn--ghost { color: #fff; }\n[data-theme=\"dark\"] .vex0-btn--ghost:hover:not(:disabled) { background: rgba(255,255,255,0.08); }\n\n.vex0-btn--outline { background: transparent; color: #000; border: 1.5px solid #d4d4d4; }\n.vex0-btn--outline:hover:not(:disabled) { border-color: #a1a1aa; }\n[data-theme=\"dark\"] .vex0-btn--outline { color: #fff; border-color: rgba(255,255,255,0.18); }\n[data-theme=\"dark\"] .vex0-btn--outline:hover:not(:disabled) { border-color: rgba(255,255,255,0.4); }\n\n.vex0-btn--destructive { background: #ef4444; color: #fff; }\n.vex0-btn--destructive:hover:not(:disabled) { background: #dc2626; }\n\n.vex0-btn-spinner {\n  width: 13px; height: 13px;\n  border: 2px solid currentColor; border-top-color: transparent;\n  border-radius: 50%; animation: vex0-btn-spin 0.65s linear infinite; flex-shrink: 0;\n}\n.vex0-btn-label--loading { opacity: 0.65; }\n@keyframes vex0-btn-spin { to { transform: rotate(360deg); } }\n",
+      "type": "registry:style"
+    }
+  ]
+}

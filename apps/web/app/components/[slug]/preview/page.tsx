@@ -2,6 +2,7 @@
 
 import { use, useState } from 'react';
 import SiteNavbar from '../../../../components/SiteNavbar';
+import { SiteButton } from '../../../../components/SiteButton';
 
 function Sun() {
   return (
@@ -57,12 +58,42 @@ function TogglePreview() {
   );
 }
 
+function ButtonPreview() {
+  const [loading, setLoading] = useState(false);
+  return (
+    <div style={{ display: 'flex', height: '100vh', alignItems: 'center', justifyContent: 'center', background: '#fff' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 20, alignItems: 'center' }}>
+        {/* Row 1: variants */}
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <SiteButton variant="primary">Primary</SiteButton>
+          <SiteButton variant="secondary">Secondary</SiteButton>
+          <SiteButton variant="outline">Outline</SiteButton>
+          <SiteButton variant="ghost">Ghost</SiteButton>
+          <SiteButton variant="destructive">Destructive</SiteButton>
+        </div>
+        {/* Row 2: sizes */}
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <SiteButton size="sm">Small</SiteButton>
+          <SiteButton size="md">Medium</SiteButton>
+          <SiteButton size="lg">Large</SiteButton>
+        </div>
+        {/* Row 3: states */}
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <SiteButton loading={loading} onClick={() => { setLoading(true); setTimeout(() => setLoading(false), 2000); }}>
+            {loading ? 'Loading...' : 'Click to load'}
+          </SiteButton>
+          <SiteButton disabled>Disabled</SiteButton>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function PreviewPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
 
-  if (slug === 'theme-toggle') {
-    return <TogglePreview />;
-  }
+  if (slug === 'theme-toggle') return <TogglePreview />;
+  if (slug === 'button') return <ButtonPreview />;
 
   return (
     <div style={{ background: '#fff', minHeight: '100%' }}>

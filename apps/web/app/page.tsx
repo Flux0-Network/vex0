@@ -18,6 +18,12 @@ const COMPONENTS = [
     description: 'Three-way light / dark / system toggle pill that syncs with prefers-color-scheme.',
     tags: ['ui', 'theme'],
   },
+  {
+    name: 'Button',
+    slug: 'button',
+    description: 'Flexible button with 5 variants, 3 sizes, loading state, and dark mode support.',
+    tags: ['ui', 'input'],
+  },
 ];
 
 function NavbarPreview() {
@@ -78,6 +84,24 @@ function Sys() {
       <circle cx="12" cy="12" r="10"/>
       <path d="M12 2a10 10 0 0 1 0 20V2z" fill="currentColor" stroke="none"/>
     </svg>
+  );
+}
+
+function ButtonPreview() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', width: '100%' }}>
+      <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ height: 34, padding: '0 16px', background: '#000', color: '#fff', borderRadius: 9999, fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center' }}>Primary</div>
+        <div style={{ height: 34, padding: '0 16px', background: '#f4f4f5', color: '#000', borderRadius: 9999, fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center' }}>Secondary</div>
+        <div style={{ height: 34, padding: '0 16px', background: '#ef4444', color: '#fff', borderRadius: 9999, fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center' }}>Danger</div>
+      </div>
+      <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ height: 34, padding: '0 16px', background: 'transparent', color: '#000', borderRadius: 9999, fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center', border: '1.5px solid #d4d4d4' }}>Outline</div>
+        <div style={{ height: 34, padding: '0 16px', background: 'transparent', color: '#000', borderRadius: 9999, fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center' }}>Ghost</div>
+        <div style={{ height: 26, padding: '0 12px', background: '#000', color: '#fff', borderRadius: 9999, fontSize: 10, fontWeight: 600, display: 'flex', alignItems: 'center' }}>Small</div>
+        <div style={{ height: 42, padding: '0 20px', background: '#000', color: '#fff', borderRadius: 9999, fontSize: 14, fontWeight: 600, display: 'flex', alignItems: 'center' }}>Large</div>
+      </div>
+    </div>
   );
 }
 
@@ -142,7 +166,7 @@ export default function Home() {
             {COMPONENTS.map((c) => (
               <Link key={c.slug} href={`/components/${c.slug}`} className={styles.card}>
                 <div className={styles.cardPreview}>
-                  {c.slug === 'navbar' ? <NavbarPreview /> : <TogglePreview />}
+                  {c.slug === 'navbar' ? <NavbarPreview /> : c.slug === 'button' ? <ButtonPreview /> : <TogglePreview />}
                 </div>
                 <div className={styles.cardBody}>
                   <div className={styles.cardTop}>

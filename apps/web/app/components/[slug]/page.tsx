@@ -423,6 +423,107 @@ export function ThemeToggle() {
       { name: '—', type: '—', default: '—', desc: 'No props. Reads and writes localStorage key "theme". Applies data-theme to <html>.' },
     ],
   },
+  button: {
+    name: 'Button',
+    description: 'A flexible, accessible button with 5 variants, 3 sizes, loading state, full-width mode, and built-in dark mode support.',
+    install: 'npx vex0@latest add button',
+    tsxCode: `'use client';
+
+import React from 'react';
+import './button.css';
+
+type Variant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'destructive';
+type Size = 'sm' | 'md' | 'lg';
+
+interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: Variant;
+  size?: Size;
+  loading?: boolean;
+  fullWidth?: boolean;
+}
+
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  loading = false,
+  fullWidth = false,
+  disabled,
+  className = '',
+  children,
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      className={[
+        'vex0-btn',
+        \`vex0-btn--\${variant}\`,
+        \`vex0-btn--\${size}\`,
+        fullWidth ? 'vex0-btn--full' : '',
+        className,
+      ].filter(Boolean).join(' ')}
+      disabled={disabled || loading}
+      aria-busy={loading}
+      {...props}
+    >
+      {loading && <span className="vex0-btn-spinner" aria-hidden="true" />}
+      <span className={loading ? 'vex0-btn-label--loading' : ''}>{children}</span>
+    </button>
+  );
+}`,
+    cssCode: `/* vex0 · button */
+.vex0-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; font-family: inherit; font-weight: 600;
+  border-radius: 9999px; border: none; cursor: pointer;
+  outline: none; white-space: nowrap; user-select: none; box-sizing: border-box;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+}
+.vex0-btn--full { width: 100%; }
+.vex0-btn:active:not(:disabled) { transform: scale(0.97); }
+.vex0-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.vex0-btn--sm { font-size: 11px; height: 28px; padding: 0 12px; }
+.vex0-btn--md { font-size: 13px; height: 36px; padding: 0 18px; }
+.vex0-btn--lg { font-size: 15px; height: 44px; padding: 0 24px; }
+
+.vex0-btn--primary { background: #000; color: #fff; }
+.vex0-btn--primary:hover:not(:disabled) { background: #222; }
+[data-theme="dark"] .vex0-btn--primary { background: #fff; color: #000; }
+[data-theme="dark"] .vex0-btn--primary:hover:not(:disabled) { background: #e4e4e7; }
+
+.vex0-btn--secondary { background: #f4f4f5; color: #000; }
+.vex0-btn--secondary:hover:not(:disabled) { background: #e4e4e7; }
+[data-theme="dark"] .vex0-btn--secondary { background: rgba(255,255,255,0.08); color: #fff; }
+[data-theme="dark"] .vex0-btn--secondary:hover:not(:disabled) { background: rgba(255,255,255,0.12); }
+
+.vex0-btn--ghost { background: transparent; color: #000; }
+.vex0-btn--ghost:hover:not(:disabled) { background: #f4f4f5; }
+[data-theme="dark"] .vex0-btn--ghost { color: #fff; }
+[data-theme="dark"] .vex0-btn--ghost:hover:not(:disabled) { background: rgba(255,255,255,0.08); }
+
+.vex0-btn--outline { background: transparent; color: #000; border: 1.5px solid #d4d4d4; }
+.vex0-btn--outline:hover:not(:disabled) { border-color: #a1a1aa; }
+[data-theme="dark"] .vex0-btn--outline { color: #fff; border-color: rgba(255,255,255,0.18); }
+[data-theme="dark"] .vex0-btn--outline:hover:not(:disabled) { border-color: rgba(255,255,255,0.4); }
+
+.vex0-btn--destructive { background: #ef4444; color: #fff; }
+.vex0-btn--destructive:hover:not(:disabled) { background: #dc2626; }
+
+.vex0-btn-spinner {
+  width: 13px; height: 13px;
+  border: 2px solid currentColor; border-top-color: transparent;
+  border-radius: 50%; animation: vex0-btn-spin 0.65s linear infinite; flex-shrink: 0;
+}
+.vex0-btn-label--loading { opacity: 0.65; }
+@keyframes vex0-btn-spin { to { transform: rotate(360deg); } }`,
+    props: [
+      { name: 'variant', type: "'primary' | 'secondary' | 'ghost' | 'outline' | 'destructive'", default: "'primary'", desc: 'Visual style of the button.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", desc: 'Height and font size.' },
+      { name: 'loading', type: 'boolean', default: 'false', desc: 'Shows a spinner and disables the button.' },
+      { name: 'fullWidth', type: 'boolean', default: 'false', desc: 'Stretches button to fill its container.' },
+      { name: 'disabled', type: 'boolean', default: 'false', desc: 'Disables the button.' },
+    ],
+  },
 };
 
 function Sun() {
