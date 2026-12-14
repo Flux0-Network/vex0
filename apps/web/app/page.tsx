@@ -22,18 +22,33 @@ const COMPONENTS = [
 
 function NavbarPreview() {
   return (
-    <div style={{ background: '#fff', border: '1px solid #e4e4e7', borderRadius: 8, padding: '0 12px', height: 44, display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', boxSizing: 'border-box' }}>
-      <span style={{ fontWeight: 800, fontSize: 13, letterSpacing: '-0.04em', color: '#000' }}>Logo</span>
-      <div style={{ display: 'flex', gap: 0, alignItems: 'center' }}>
-        {['Docs','Blog','Pricing'].map(l => <span key={l} style={{ fontSize: 10, color: 'rgba(0,0,0,0.45)', fontWeight: 500, padding: '4px 8px', borderRadius: 999 }}>{l}</span>)}
-      </div>
-      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-        <div style={{ display: 'flex', gap: 2, background: '#fff', border: '1px solid #d4d4d4', borderRadius: 999, padding: 2 }}>
-          {[<Sun key="s"/>, <Moon key="m"/>, <Sys key="sy"/>].map((ic, i) => (
-            <span key={i} style={{ width: 20, height: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, background: i===0?'#ebebeb':'transparent', color: i===0?'#000':'rgba(0,0,0,0.38)' }}>{ic}</span>
-          ))}
+    <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 5 }}>
+      {/* Navbar bar */}
+      <div style={{ background: '#fff', border: '1px solid #e4e4e7', borderRadius: 8, padding: '0 10px', height: 32, display: 'flex', alignItems: 'center', justifyContent: 'space-between', boxSizing: 'border-box' }}>
+        <span style={{ fontWeight: 800, fontSize: 11, letterSpacing: '-0.04em', color: '#000' }}>Logo</span>
+        <div style={{ display: 'flex' }}>
+          {['Docs','Blog'].map(l => <span key={l} style={{ fontSize: 9, color: 'rgba(0,0,0,0.4)', fontWeight: 500, padding: '2px 5px' }}>{l}</span>)}
         </div>
-        <span style={{ fontSize: 10, fontWeight: 600, color: '#000', border: '1px solid #d4d4d4', borderRadius: 999, padding: '2px 8px' }}>Start</span>
+        <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: 1, background: '#fff', border: '1px solid #d4d4d4', borderRadius: 999, padding: 2 }}>
+            {[<Sun key="s"/>, <Moon key="m"/>, <Sys key="sy"/>].map((ic, i) => (
+              <span key={i} style={{ width: 16, height: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, background: i===0?'#ebebeb':'transparent', color: i===0?'#000':'rgba(0,0,0,0.38)' }}>{ic}</span>
+            ))}
+          </div>
+          {/* hamburger */}
+          <div style={{ width: 22, height: 22, borderRadius: 999, background: '#f0f0f0', border: '1px solid #d4d4d4', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#000' }}>
+            <svg width="10" height="6" viewBox="0 0 17 9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+              <line x1="0" y1="1" x2="17" y2="1"/><line x1="0" y1="8" x2="17" y2="8"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      {/* Dropdown card (open state) */}
+      <div style={{ alignSelf: 'flex-end', background: '#2a2a2a', borderRadius: 12, overflow: 'hidden', minWidth: 110, boxShadow: '0 4px 20px rgba(0,0,0,0.3)' }}>
+        {['Components', 'GitHub'].map(l => (
+          <div key={l} style={{ padding: '8px 14px', fontSize: 10, fontWeight: 500, color: 'rgba(255,255,255,0.88)' }}>{l}</div>
+        ))}
+        <div style={{ margin: '2px 8px 7px', background: 'rgba(255,255,255,0.12)', borderRadius: 8, padding: '5px 12px', fontSize: 9.5, fontWeight: 600, color: '#fff', textAlign: 'center' }}>Get started</div>
       </div>
     </div>
   );
