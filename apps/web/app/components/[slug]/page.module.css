@@ -104,25 +104,29 @@
 
 /* code box */
 .codeBox {
-  border: 1px solid var(--border);
+  --code-bg: #131315;
+  --code-bar: #19191c;
+  --code-line: rgba(255,255,255,0.07);
+  border: 1px solid var(--code-line);
   border-top: none;
   border-radius: 0 0 var(--r) var(--r);
   overflow: hidden;
   margin-bottom: 36px;
+  background: var(--code-bg);
 }
 .fileTabs {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  background: #1d1f21;
-  padding: 0 16px;
+  border-bottom: 1px solid var(--code-line);
+  background: var(--code-bar);
+  padding: 0 12px 0 8px;
   gap: 0;
 }
 .ftab {
-  padding: 10px 12px;
+  padding: 11px 14px;
   font-size: 0.78rem;
   font-weight: 500;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.38);
   background: transparent;
   border: none;
   border-bottom: 2px solid transparent;
@@ -139,25 +143,74 @@
 }
 .codeWrap {
   position: relative;
+  background: var(--code-bg);
 }
-.copyInline {
-  background: rgba(255,255,255,0.08) !important;
-  color: rgba(255,255,255,0.65) !important;
-  border-color: rgba(255,255,255,0.12) !important;
-  flex-shrink: 0;
-}
-.copyInline:hover {
-  background: rgba(255,255,255,0.14) !important;
-  color: #fff !important;
+/* soft fade instead of a hard cut where the code scrolls off */
+.codeWrap::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 56px;
+  background: linear-gradient(to bottom, transparent, var(--code-bg));
+  pointer-events: none;
 }
 .pre {
-  margin: 0 !important;
-  border-radius: 0 !important;
-  font-size: 0.78rem !important;
-  line-height: 1.65 !important;
+  margin: 0;
+  padding: 20px 22px 40px;
+  background: transparent;
+  color: #e4e4e7;
+  font-family: 'Fira Mono', 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  tab-size: 2;
   max-height: 520px;
-  overflow-y: auto;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.16) transparent;
 }
+.pre::-webkit-scrollbar { width: 10px; height: 10px; }
+.pre::-webkit-scrollbar-track { background: transparent; }
+.pre::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.14);
+  border-radius: 9999px;
+  border: 2px solid var(--code-bg);
+}
+.pre::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.24); }
+.pre code {
+  font-family: inherit;
+  font-size: inherit;
+  background: none;
+  text-shadow: none;
+  white-space: pre;
+}
+
+/* syntax tokens */
+.pre :global(.token.comment),
+.pre :global(.token.prolog),
+.pre :global(.token.doctype) { color: #6b7280; font-style: italic; }
+.pre :global(.token.punctuation) { color: #a1a1aa; }
+.pre :global(.token.operator) { color: #c4c4cc; }
+.pre :global(.token.keyword),
+.pre :global(.token.atrule),
+.pre :global(.token.important) { color: #c9a0f2; }
+.pre :global(.token.string),
+.pre :global(.token.char),
+.pre :global(.token.attr-value),
+.pre :global(.token.attr-value .token.punctuation) { color: #7fd3a3; }
+.pre :global(.token.class-name),
+.pre :global(.token.builtin),
+.pre :global(.token.constant),
+.pre :global(.token.boolean),
+.pre :global(.token.property) { color: #f0c674; }
+.pre :global(.token.function),
+.pre :global(.token.selector) { color: #f0a468; }
+.pre :global(.token.number),
+.pre :global(.token.unit) { color: #f0a468; }
+.pre :global(.token.tag),
+.pre :global(.token.tag .token.punctuation) { color: #7fd3a3; }
+.pre :global(.token.attr-name) { color: #d6d6dc; }
+.pre :global(.token.template-string .token.string) { color: #7fd3a3; }
+.pre :global(.token.interpolation-punctuation) { color: #c9a0f2; }
 
 /* copy button */
 .copyBtn {
@@ -170,7 +223,7 @@
   background: var(--bg);
   color: var(--fg-m);
   cursor: pointer;
-  transition: background 0.12s, color 0.12s;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
 }
 .copyBtn:hover {
   background: var(--bg-s);
@@ -180,6 +233,20 @@
   color: #16a34a;
   border-color: #bbf7d0;
   background: #f0fdf4;
+}
+.copyBtn.copyInline {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.65);
+  border-color: rgba(255,255,255,0.12);
+}
+.copyBtn.copyInline:hover {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+.copyBtn.copyInline.ok {
+  color: #7fd3a3;
+  border-color: rgba(127,211,163,0.35);
+  background: rgba(127,211,163,0.1);
 }
 
 /* props table */

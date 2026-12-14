@@ -1,11 +1,14 @@
 'use client';
 
-import { useState, use, useEffect, useRef } from 'react';
+import { useState, use, useMemo } from 'react';
 import Link from 'next/link';
+import Prism from 'prismjs';
+import 'prismjs/components/prism-css';
+import 'prismjs/components/prism-jsx';
+import 'prismjs/components/prism-typescript';
+import 'prismjs/components/prism-tsx';
 import SiteNavbar from '../../../components/SiteNavbar';
 import styles from './page.module.css';
-
-declare global { interface Window { Prism?: { highlightElement: (el: Element) => void } } }
 
 const COMPONENTS: Record<string, {
   name: string;
@@ -497,18 +500,12 @@ function CopyBtn({ text, inline }: { text: string; inline?: boolean }) {
   );
 }
 
-function CodeBlock({ code, lang }: { code: string; lang: 'typescript' | 'css' }) {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (ref.current && window.Prism) {
-      try { window.Prism.highlightElement(ref.current); } catch {}
-    }
-  }, [code]);
+function CodeBlock({ code, lang }: { code: string; lang: 'tsx' | 'css' }) {
+  const html = useMemo(() => Prism.highlight(code, Prism.languages[lang], lang), [code, lang]);
 
   return (
     <pre className={styles.pre}>
-      <code ref={ref} className={`language-${lang}`}>{code}</code>
+      <code className={`language-${lang}`} dangerouslySetInnerHTML={{ __html: html }} />
     </pre>
   );
 }
@@ -532,7 +529,7 @@ export default function ComponentPage({ params }: { params: Promise<{ slug: stri
   }
 
   const currentCode = file === 'tsx' ? comp.tsxCode : comp.cssCode;
-  const currentLang = file === 'tsx' ? 'typescript' as const : 'css' as const;
+  const currentLang = file;
   const preview = slug === 'navbar' ? <NavbarPreview /> : <TogglePreview />;
 
   return (
