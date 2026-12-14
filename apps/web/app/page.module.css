@@ -1,0 +1,338 @@
+/* ── Navbar ── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (prefers-color-scheme: dark) {
+  .nav { background: rgba(9,9,11,0.85); }
+}
+
+.navInner {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  margin-right: auto;
+}
+
+.navLinks {
+  display: flex;
+  gap: 4px;
+}
+
+.navLink {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--fg-m);
+  padding: 6px 12px;
+  border-radius: 9999px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.navLink:hover {
+  color: var(--fg);
+  background: var(--bg-s);
+}
+
+.cta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--fg);
+  padding: 7px 16px;
+  border-radius: 9999px;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+}
+
+.cta:hover { opacity: 0.8; }
+
+/* ── Hero ── */
+.hero {
+  padding-block: 100px 80px;
+  border-bottom: 1px solid var(--border);
+}
+
+.heroInner {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-m);
+  background: var(--bg-s);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 3px 10px;
+  margin-bottom: 24px;
+}
+
+.h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.07;
+  margin: 0 0 20px;
+  color: var(--fg);
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--fg-m);
+  margin: 0 0 36px;
+  max-width: 480px;
+  line-height: 1.65;
+}
+
+.install {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-s);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.installCode {
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  color: var(--fg);
+}
+
+/* ── Shared ── */
+.section {
+  padding-block: 80px;
+  border-bottom: 1px solid var(--border);
+}
+
+.howSection {
+  padding-block: 80px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-s);
+}
+
+.sectionInner {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 36px;
+  color: var(--fg);
+}
+
+/* ── Copy button ── */
+.copyBtn {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg-m);
+  cursor: pointer;
+  transition: color 0.1s, border-color 0.1s;
+  white-space: nowrap;
+}
+
+.copyBtn:hover { color: var(--fg); }
+.copied { color: #16a34a !important; border-color: rgba(22,163,74,.35) !important; }
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg);
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  .card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+}
+
+.cardPreview {
+  height: 120px;
+  background: var(--bg-s);
+  background-image: radial-gradient(var(--border) 1px, transparent 0);
+  background-size: 20px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cardBody {
+  padding: 18px 20px;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.cardName {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.tags {
+  display: flex;
+  gap: 5px;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg-s);
+  background: var(--bg-s);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 1px 8px;
+}
+
+.cardDesc {
+  font-size: 13.5px;
+  color: var(--fg-m);
+  margin: 0 0 16px;
+  line-height: 1.55;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-s);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.addCmd {
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--fg);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Steps ── */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.step {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.stepN {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--fg-s);
+  margin-bottom: 12px;
+}
+
+.stepTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+  color: var(--fg);
+}
+
+.stepBody {
+  font-size: 13.5px;
+  color: var(--fg-m);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ── Footer ── */
+.footer {
+  padding-block: 32px;
+}
+
+.footer .sectionInner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footerLogo {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  margin-right: auto;
+}
+
+.footerText {
+  font-size: 13px;
+  color: var(--fg-m);
+}
+
+.footerLink {
+  color: var(--fg);
+  font-weight: 500;
+  transition: opacity 0.1s;
+}
+
+.footerLink:hover { opacity: 0.7; }
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .navLinks { display: none; }
+  .hero { padding-block: 64px 56px; }
+  .install { flex-direction: column; align-items: flex-start; }
+  .steps { grid-template-columns: 1fr; }
+  .footer .sectionInner { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
