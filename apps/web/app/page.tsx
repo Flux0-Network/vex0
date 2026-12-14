@@ -22,24 +22,58 @@ const COMPONENTS = [
 
 function NavbarPreview() {
   return (
-    <div style={{ background: '#fff', border: '1px solid #e4e4e7', borderRadius: 8, padding: '0 14px', height: 44, display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', boxSizing: 'border-box' }}>
-      <span style={{ fontWeight: 800, fontSize: 13, letterSpacing: '-0.03em', color: '#09090b' }}>vex0</span>
-      <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-        <span style={{ fontSize: 11, color: '#71717a', fontWeight: 500 }}>Docs</span>
-        <span style={{ fontSize: 11, color: '#71717a', fontWeight: 500 }}>Components</span>
-        <span style={{ fontSize: 11, fontWeight: 600, color: '#09090b', border: '1px solid #d4d4d4', borderRadius: 999, padding: '2px 8px' }}>Start</span>
+    <div style={{ background: '#fff', border: '1px solid #e4e4e7', borderRadius: 8, padding: '0 12px', height: 44, display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', boxSizing: 'border-box' }}>
+      <span style={{ fontWeight: 800, fontSize: 13, letterSpacing: '-0.04em', color: '#000' }}>Logo</span>
+      <div style={{ display: 'flex', gap: 0, alignItems: 'center' }}>
+        {['Docs','Blog','Pricing'].map(l => <span key={l} style={{ fontSize: 10, color: 'rgba(0,0,0,0.45)', fontWeight: 500, padding: '4px 8px', borderRadius: 999 }}>{l}</span>)}
+      </div>
+      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: 2, background: '#fff', border: '1px solid #d4d4d4', borderRadius: 999, padding: 2 }}>
+          {[<Sun key="s"/>, <Moon key="m"/>, <Sys key="sy"/>].map((ic, i) => (
+            <span key={i} style={{ width: 20, height: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, background: i===0?'#ebebeb':'transparent', color: i===0?'#000':'rgba(0,0,0,0.38)' }}>{ic}</span>
+          ))}
+        </div>
+        <span style={{ fontSize: 10, fontWeight: 600, color: '#000', border: '1px solid #d4d4d4', borderRadius: 999, padding: '2px 8px' }}>Start</span>
       </div>
     </div>
   );
 }
 
+function Sun() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+  );
+}
+function Moon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  );
+}
+function Sys() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 2a10 10 0 0 1 0 20V2z" fill="currentColor" stroke="none"/>
+    </svg>
+  );
+}
+
 function TogglePreview() {
-  const [a, setA] = useState<'light'|'dark'|'sys'>('light');
+  const [a, setA] = useState<0|1|2>(0);
+  const icons = [<Sun key="s"/>, <Moon key="m"/>, <Sys key="sy"/>];
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 2, background: '#fff', border: '1px solid #d4d4d4', borderRadius: 999, padding: 3 }}>
-      {(['light','dark','sys'] as const).map((k, i) => (
-        <button key={k} onClick={() => setA(k)} style={{ width: 26, height: 26, border: 'none', borderRadius: 999, cursor: 'pointer', fontSize: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', background: a === k ? '#ebebeb' : 'transparent' }}>
-          {['☀','🌙','⚙'][i]}
+      {icons.map((icon, i) => (
+        <button key={i} onClick={() => setA(i as 0|1|2)} style={{ width: 26, height: 26, border: 'none', borderRadius: 999, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', background: a === i ? '#ebebeb' : 'transparent', color: a === i ? '#000' : 'rgba(0,0,0,0.38)', transition: 'background 0.15s, color 0.15s' }}>
+          {icon}
         </button>
       ))}
     </div>
