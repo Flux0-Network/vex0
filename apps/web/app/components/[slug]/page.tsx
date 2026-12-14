@@ -252,7 +252,7 @@ export function Navbar({ logo, links = NAV_LINKS, cta }: NavbarProps) {
 .vex0-navbar-burger:hover { background: #e8e8e8; border-color: #aaa; }
 .vex0-navbar-mobile {
   position: absolute; top: calc(100% + 8px);
-  right: clamp(1.25rem, 5vw, 2.5rem); min-width: 200px;
+  right: calc(max(0px, (100% - 1280px) / 2) + clamp(1.25rem, 5vw, 2.5rem)); min-width: 200px;
   background: #2a2a2a; border-radius: 20px; padding: 6px 0;
   display: none; flex-direction: column;
   box-shadow: 0 8px 40px rgba(0,0,0,0.18);
