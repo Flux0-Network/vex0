@@ -1,0 +1,21 @@
+{
+  "name": "theme-toggle",
+  "type": "registry:component",
+  "description": "Light / Dark / System theme switcher pill with localStorage persistence",
+  "dependencies": [
+    "react"
+  ],
+  "devDependencies": [],
+  "files": [
+    {
+      "path": "components/vex0/theme-toggle.tsx",
+      "content": "'use client';\n\nimport { useState, useEffect } from 'react';\nimport './theme-toggle.css';\n\ntype ThemePref = 'light' | 'dark' | 'system';\n\ninterface ThemeToggleProps {\n  storageKey?: string;\n}\n\nexport function ThemeToggle({ storageKey = 'theme' }: ThemeToggleProps) {\n  const [pref, setPref] = useState<ThemePref>('system');\n\n  useEffect(() => {\n    const stored = (localStorage.getItem(storageKey) as ThemePref) || 'system';\n    setPref(stored);\n  }, [storageKey]);\n\n  function apply(p: ThemePref) {\n    setPref(p);\n    localStorage.setItem(storageKey, p);\n    const resolved = p === 'system'\n      ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')\n      : p;\n    document.documentElement.setAttribute('data-theme', resolved);\n  }\n\n  return (\n    <div className=\"vex0-theme-toggle\" role=\"group\" aria-label=\"Color scheme\">\n      <button className={`vex0-theme-btn${pref === 'light' ? ' active' : ''}`} onClick={() => apply('light')} aria-label=\"Light\">\n        <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n          <circle cx=\"12\" cy=\"12\" r=\"4\" />\n          <line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"4\" /><line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"22\" />\n          <line x1=\"2\" y1=\"12\" x2=\"4\" y2=\"12\" /><line x1=\"20\" y1=\"12\" x2=\"22\" y2=\"12\" />\n          <line x1=\"4.22\" y1=\"4.22\" x2=\"5.64\" y2=\"5.64\" /><line x1=\"18.36\" y1=\"18.36\" x2=\"19.78\" y2=\"19.78\" />\n          <line x1=\"4.22\" y1=\"19.78\" x2=\"5.64\" y2=\"18.36\" /><line x1=\"18.36\" y1=\"5.64\" x2=\"19.78\" y2=\"4.22\" />\n        </svg>\n      </button>\n      <button className={`vex0-theme-btn${pref === 'dark' ? ' active' : ''}`} onClick={() => apply('dark')} aria-label=\"Dark\">\n        <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n          <path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\" />\n        </svg>\n      </button>\n      <button className={`vex0-theme-btn${pref === 'system' ? ' active' : ''}`} onClick={() => apply('system')} aria-label=\"System\">\n        <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n          <circle cx=\"12\" cy=\"12\" r=\"10\" />\n          <path d=\"M12 2a10 10 0 0 1 0 20V2z\" fill=\"currentColor\" stroke=\"none\" />\n        </svg>\n      </button>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/vex0/theme-toggle.css",
+      "content": "/* vex0 · theme-toggle */\n.vex0-theme-toggle {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  background: #fff;\n  border: 1px solid #d4d4d4;\n  border-radius: 9999px;\n  padding: 3px;\n  box-sizing: border-box;\n}\n[data-theme=\"dark\"] .vex0-theme-toggle {\n  background: rgba(255,255,255,0.06);\n  border-color: rgba(255,255,255,0.15);\n}\n.vex0-theme-btn {\n  width: 24px;\n  height: 24px;\n  border-radius: 9999px;\n  border: none;\n  background: transparent;\n  cursor: pointer;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  color: rgba(0,0,0,0.38);\n  transition: background 0.15s, color 0.15s;\n}\n.vex0-theme-btn.active { background: #ebebeb; color: #000; }\n.vex0-theme-btn:not(.active):hover { color: rgba(0,0,0,0.65); }\n[data-theme=\"dark\"] .vex0-theme-btn { color: rgba(255,255,255,0.3); }\n[data-theme=\"dark\"] .vex0-theme-btn.active { background: rgba(255,255,255,0.18); color: #fff; }\n[data-theme=\"dark\"] .vex0-theme-btn:not(.active):hover { color: rgba(255,255,255,0.75); }\n",
+      "type": "registry:style"
+    }
+  ]
+}

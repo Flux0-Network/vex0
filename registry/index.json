@@ -1,0 +1,12 @@
+{
+  "components": [
+    {
+      "name": "navbar",
+      "description": "Sticky navbar with theme toggle and mobile menu"
+    },
+    {
+      "name": "theme-toggle",
+      "description": "Light / Dark / System theme switcher pill"
+    }
+  ]
+}

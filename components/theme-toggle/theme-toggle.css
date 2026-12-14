@@ -1,0 +1,33 @@
+/* vex0 · theme-toggle */
+.vex0-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: #fff;
+  border: 1px solid #d4d4d4;
+  border-radius: 9999px;
+  padding: 3px;
+  box-sizing: border-box;
+}
+[data-theme="dark"] .vex0-theme-toggle {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.15);
+}
+.vex0-theme-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0,0,0,0.38);
+  transition: background 0.15s, color 0.15s;
+}
+.vex0-theme-btn.active { background: #ebebeb; color: #000; }
+.vex0-theme-btn:not(.active):hover { color: rgba(0,0,0,0.65); }
+[data-theme="dark"] .vex0-theme-btn { color: rgba(255,255,255,0.3); }
+[data-theme="dark"] .vex0-theme-btn.active { background: rgba(255,255,255,0.18); color: #fff; }
+[data-theme="dark"] .vex0-theme-btn:not(.active):hover { color: rgba(255,255,255,0.75); }

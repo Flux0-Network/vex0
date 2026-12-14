@@ -1,0 +1,7 @@
+{
+  "name": "vex0-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ]
+}
