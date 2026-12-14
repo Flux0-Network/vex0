@@ -179,11 +179,16 @@
   border-radius: 14px;
   overflow: hidden;
   background: var(--bg);
-  transition: box-shadow 0.2s;
+  transition: box-shadow 0.2s, transform 0.15s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  cursor: pointer;
 }
 
 .card:hover {
-  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+  transform: translateY(-2px);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -196,6 +201,11 @@
   background-image: radial-gradient(var(--border) 1px, transparent 0);
   background-size: 20px 20px;
   border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
 }
 
 .cardBody {

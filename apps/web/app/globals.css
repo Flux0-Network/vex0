@@ -10,18 +10,6 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #09090b;
-    --bg-s: #111113;
-    --fg: #fafafa;
-    --fg-m: #a1a1aa;
-    --fg-s: #52525b;
-    --border: #27272a;
-    --accent: #fff;
-    color-scheme: dark;
-  }
-}
 
 :root[data-theme="dark"] {
   --bg: #09090b;

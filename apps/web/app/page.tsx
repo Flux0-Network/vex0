@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import styles from './page.module.css';
 
 const COMPONENTS = [
@@ -17,6 +18,32 @@ const COMPONENTS = [
     tags: ['ui', 'theme'],
   },
 ];
+
+function NavbarPreview() {
+  return (
+    <div style={{ background: '#fff', border: '1px solid #e4e4e7', borderRadius: 8, padding: '0 14px', height: 44, display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', boxSizing: 'border-box' }}>
+      <span style={{ fontWeight: 800, fontSize: 13, letterSpacing: '-0.03em', color: '#09090b' }}>vex0</span>
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+        <span style={{ fontSize: 11, color: '#71717a', fontWeight: 500 }}>Docs</span>
+        <span style={{ fontSize: 11, color: '#71717a', fontWeight: 500 }}>Components</span>
+        <span style={{ fontSize: 11, fontWeight: 600, color: '#09090b', border: '1px solid #d4d4d4', borderRadius: 999, padding: '2px 8px' }}>Start</span>
+      </div>
+    </div>
+  );
+}
+
+function TogglePreview() {
+  const [a, setA] = useState<'light'|'dark'|'sys'>('light');
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 2, background: '#fff', border: '1px solid #d4d4d4', borderRadius: 999, padding: 3 }}>
+      {(['light','dark','sys'] as const).map((k, i) => (
+        <button key={k} onClick={() => setA(k)} style={{ width: 26, height: 26, border: 'none', borderRadius: 999, cursor: 'pointer', fontSize: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', background: a === k ? '#ebebeb' : 'transparent' }}>
+          {['☀','🌙','⚙'][i]}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
@@ -73,8 +100,10 @@ export default function Home() {
           <h2 className={styles.h2}>Components</h2>
           <div className={styles.grid}>
             {COMPONENTS.map((c) => (
-              <div key={c.slug} className={styles.card}>
-                <div className={styles.cardPreview} />
+              <Link key={c.slug} href={`/components/${c.slug}`} className={styles.card}>
+                <div className={styles.cardPreview}>
+                  {c.slug === 'navbar' ? <NavbarPreview /> : <TogglePreview />}
+                </div>
                 <div className={styles.cardBody}>
                   <div className={styles.cardTop}>
                     <span className={styles.cardName}>{c.name}</span>
@@ -85,12 +114,12 @@ export default function Home() {
                     </div>
                   </div>
                   <p className={styles.cardDesc}>{c.description}</p>
-                  <div className={styles.cardActions}>
+                  <div className={styles.cardActions} onClick={(e) => e.preventDefault()}>
                     <code className={styles.addCmd}>npx vex0@latest add {c.slug}</code>
                     <CopyButton text={`npx vex0@latest add ${c.slug}`} />
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
