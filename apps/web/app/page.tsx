@@ -3,9 +3,16 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import SiteNavbar from '../components/SiteNavbar';
+import { AsciiBackground } from '../components/AsciiBackground';
 import styles from './page.module.css';
 
 const COMPONENTS = [
+  {
+    name: 'ASCII Background',
+    slug: 'ascii-background',
+    description: 'Animated ASCII character background — waves, clouds or rings, pointer-reactive.',
+    tags: ['background', 'canvas'],
+  },
   {
     name: 'Navbar',
     slug: 'navbar',
@@ -25,6 +32,14 @@ const COMPONENTS = [
     tags: ['ui', 'input'],
   },
 ];
+
+function AsciiCardPreview() {
+  return (
+    <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#0a0a0a', color: '#dcdcdc' }}>
+      <AsciiBackground variant="waves" size={11} speed={1} style={{ position: 'absolute', inset: 0 }} />
+    </div>
+  );
+}
 
 function NavbarPreview() {
   return (
@@ -166,7 +181,7 @@ export default function Home() {
             {COMPONENTS.map((c) => (
               <Link key={c.slug} href={`/components/${c.slug}`} className={styles.card}>
                 <div className={styles.cardPreview}>
-                  {c.slug === 'navbar' ? <NavbarPreview /> : c.slug === 'button' ? <ButtonPreview /> : <TogglePreview />}
+                  {c.slug === 'ascii-background' ? <AsciiCardPreview /> : c.slug === 'navbar' ? <NavbarPreview /> : c.slug === 'button' ? <ButtonPreview /> : <TogglePreview />}
                 </div>
                 <div className={styles.cardBody}>
                   <div className={styles.cardTop}>

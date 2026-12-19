@@ -1,6 +1,10 @@
 {
   "components": [
     {
+      "name": "ascii-background",
+      "description": "Animated ASCII character background (waves / clouds / rings), pointer-reactive"
+    },
+    {
       "name": "navbar",
       "description": "Sticky navbar with theme toggle and mobile menu"
     },

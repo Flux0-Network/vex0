@@ -3,6 +3,7 @@
 import { use, useState } from 'react';
 import SiteNavbar from '../../../../components/SiteNavbar';
 import { SiteButton } from '../../../../components/SiteButton';
+import { AsciiBackground } from '../../../../components/AsciiBackground';
 
 function Sun() {
   return (
@@ -89,11 +90,32 @@ function ButtonPreview() {
   );
 }
 
+function AsciiPreview() {
+  return (
+    <div style={{ height: '100vh', background: '#0a0a0a', color: '#e6e6e6' }}>
+      <AsciiBackground
+        variant="waves"
+        size={14}
+        speed={1}
+        clearing={0.55}
+        style={{ position: 'absolute', inset: 0 }}
+      >
+        <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, textAlign: 'center' }}>
+          <div style={{ fontSize: 13, letterSpacing: '0.2em', textTransform: 'uppercase', opacity: 0.6 }}>Vex0</div>
+          <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: '-0.03em' }}>ASCII Background</div>
+          <div style={{ fontSize: 14, opacity: 0.6 }}>Beweg die Maus über den Hintergrund.</div>
+        </div>
+      </AsciiBackground>
+    </div>
+  );
+}
+
 export default function PreviewPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
 
   if (slug === 'theme-toggle') return <TogglePreview />;
   if (slug === 'button') return <ButtonPreview />;
+  if (slug === 'ascii-background') return <AsciiPreview />;
 
   return (
     <div style={{ background: '#fff', minHeight: '100%' }}>

@@ -1,0 +1,20 @@
+/* vex0 · ascii-background */
+.vex0-ascii {
+  position: relative;
+  overflow: hidden;
+  color: inherit;
+}
+.vex0-ascii-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: var(--vex0-ascii-opacity, 1);
+  z-index: 0;
+}
+.vex0-ascii-content {
+  position: relative;
+  z-index: 1;
+}
