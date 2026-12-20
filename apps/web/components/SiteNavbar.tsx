@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import AccountButton from './AccountButton';
 import './SiteNavbar.css';
 
 type ThemePref = 'light' | 'dark' | 'system';
@@ -138,6 +139,7 @@ export default function SiteNavbar() {
         <div className="site-header-right">
           <ThemeToggle />
           <a href="/#components" className="site-header-cta">Get started</a>
+          <AccountButton />
           <button
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
@@ -184,6 +186,9 @@ export default function SiteNavbar() {
           )}
         </nav>
         <div className="mobile-nav-footer">
+          <a href="/login" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
+            Anmelden
+          </a>
           <a href="/#components" className="mobile-nav-cta" onClick={() => setMenuOpen(false)}>
             Get started
           </a>

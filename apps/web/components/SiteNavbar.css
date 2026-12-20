@@ -245,3 +245,95 @@
 [data-theme="dark"] .site-header-toggle-btn:not(.active):hover {
   color: rgba(255,255,255,0.75);
 }
+
+/* ── Account button (Flux Network login) ── */
+.site-header-account {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #000;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid #d4d4d4;
+  box-sizing: border-box;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.site-header-account:hover { border-color: #a1a1a1; }
+[data-theme="dark"] .site-header-account { color: #fff; border-color: rgba(255,255,255,0.22); }
+[data-theme="dark"] .site-header-account:hover { border-color: rgba(255,255,255,0.4); }
+
+.site-header-account-wrap { position: relative; display: inline-flex; }
+
+.site-header-account-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid #d4d4d4;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s;
+}
+.site-header-account-btn:hover { border-color: #a1a1a1; }
+[data-theme="dark"] .site-header-account-btn { border-color: rgba(255,255,255,0.22); }
+
+.site-header-account-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  overflow: hidden;
+  display: inline-flex;
+}
+.site-header-account-avatar img,
+.site-header-account-avatar > div {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
+.site-header-account-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 170px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.14);
+  padding: 6px;
+  z-index: 60;
+}
+[data-theme="dark"] .site-header-account-menu { box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+.site-header-account-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fg);
+  padding: 8px 10px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.site-header-account-logout {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--fg-m);
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
+}
+.site-header-account-logout:hover { background: var(--bg-s); color: var(--fg); }
